@@ -1,0 +1,262 @@
+prefix: "&8[&cPaintballPlus&8] &r"
+
+game:
+  countdown: 60
+  countdown-broadcast:
+    enabled: true
+    times: [60, 30, 15, 5, 4, 3, 2, 1]
+  duration: 600
+  lives: 2
+  friendly-fire: false
+  team-balance: true # true = nie pozwala, żeby jedna drużyna miała więcej niż 1 gracza przewagi nad najmniejszą drużyną
+  teleport-after-end: CUSTOM_LOCATION # CUSTOM_LOCATION, PREVIOUS_LOCATION, WORLD_SPAWN, NONE
+  end-teleport:
+    world: sv2
+    x: -290.0
+    y: 73.0
+    z: -1143.0
+    yaw: 0.0
+    pitch: 0.0
+  arena-leave-action: ALLOW # ALLOW, TELEPORT_BACK, DAMAGE
+  arena-leave-damage: 2.0
+  allow-join-during-countdown: true
+  join-only-after-start: true
+
+bossbar:
+  countdown:
+    enabled: true
+    color: RED # PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+    style: SOLID # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+    title: "&cStart za: &e%time%s"
+  game:
+    enabled: true
+    color: BLUE
+    style: SOLID
+    title: "&bPozostały czas: &e%time% &8| &aAktywne drużyny: &e%teams%"
+
+scoreboard:
+  enabled: true
+  title: "&c&lPaintballPlus"
+  lines:
+    - "&7"
+    - "&fDrużyny: &7gracze/żywi"
+    - "&c❤ Czerwona: &f%red_players%/%red_alive%"
+    - "&a❤ Zielona: &f%green_players%/%green_alive%"
+    - "&e❤ Żółta: &f%yellow_players%/%yellow_alive%"
+    - "&9❤ Niebieska: &f%blue_players%/%blue_alive%"
+    - "&8"
+    - "&fCzas: &e%time%"
+    - "&fŻycia: &c%lives%"
+    - "&fDrużyna: %team%"
+
+actionbar:
+  enabled: true
+  message: "&fŻycia: &c%lives% &8| &fAmunicja: &e%ammo%&7/%magazine% &8| &fDrużyna: %team%"
+
+sounds:
+  enabled: true
+  join: ENTITY_EXPERIENCE_ORB_PICKUP
+  click-deny: ENTITY_VILLAGER_NO
+  hit: ENTITY_ARROW_HIT_PLAYER
+  eliminated: ENTITY_WITHER_DEATH
+  start: ENTITY_PLAYER_LEVELUP
+  win: UI_TOAST_CHALLENGE_COMPLETE
+
+fireworks:
+  enabled: true
+  amount-per-player: 3
+
+items:
+  weapon:
+    material: PAPER
+    amount: 1
+    unbreakable: true
+    custom-model-data: 450000
+    hide-attributes: true
+    display-name: "&cPistolet Paintball"
+    lore:
+      - "&7Broń do gry w Paintball."
+      - "&7PPM: strzał"
+      - "&7LPM: przeładowanie"
+    enchants: {}
+  ammo:
+    material: ARROW
+    amount: 64
+    unbreakable: false
+    custom-model-data: 0
+    hide-attributes: false
+    display-name: "&fStrzały"
+    lore: []
+    enchants: {}
+
+rewards:
+  enabled: true
+  # Nagrody są wykonywane dopiero PO przywróceniu ekwipunku, żeby komendy typu /give nie zostały nadpisane restorem EQ.
+  delay-after-restore-ticks: 20
+  commands:
+    - "eco give %player% 1000"
+    - "crate key give %player% vote 1"
+    - "give %player% diamond 3"
+
+gui:
+  title: "&c&lWybierz drużynę"
+  rows: 3
+  click-sound: UI_BUTTON_CLICK
+  filler:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+    display-name: " "
+    lore: []
+  teams:
+    red:
+      slot: 10
+      material: RED_WOOL
+      display-name: "&cCzerwona &7(%players%/4)"
+      lore:
+        - "&7Kliknij, aby dołączyć."
+        - "&fStatus: %status%"
+    green:
+      slot: 12
+      material: GREEN_WOOL
+      display-name: "&aZielona &7(%players%/4)"
+      lore:
+        - "&7Kliknij, aby dołączyć."
+        - "&fStatus: %status%"
+    yellow:
+      slot: 14
+      material: YELLOW_WOOL
+      display-name: "&eŻółta &7(%players%/4)"
+      lore:
+        - "&7Kliknij, aby dołączyć."
+        - "&fStatus: %status%"
+    blue:
+      slot: 16
+      material: BLUE_WOOL
+      display-name: "&9Niebieska &7(%players%/4)"
+      lore:
+        - "&7Kliknij, aby dołączyć."
+        - "&fStatus: %status%"
+
+messages:
+  prefix: "&8[&cPaintballPlus&8] &r"
+  no-permission: "&cNie masz permisji do tej komendy."
+  only-player: "&cTa komenda jest dostępna tylko dla gracza."
+  unknown-command: "&cNieznana komenda. Użyj &e/paintball&c."
+  team-full: "&cTa drużyna jest pełna."
+  team-balance-deny: "&cNie możesz dołączyć do tej drużyny, bo musi być zachowana równowaga drużyn. Wybierz drużynę z mniejszą liczbą graczy."
+  joined-team: "&aDołączyłeś do drużyny: %team%&a."
+  already-joined: "&cJesteś już zapisany do gry."
+  not-joined: "&cNie jesteś uczestnikiem gry."
+  game-running: "&cGra już trwa albo trwa odliczanie."
+  game-not-running: "&cAktualnie nie trwa żadna gra."
+  game-not-started: "&cGra paintball jeszcze nie wystartowała."
+  not-enough-setup: "&cArena, strefy startowe albo spawny drużyn nie są skonfigurowane."
+  countdown-started: "&aRozpoczęto odliczanie do meczu!"
+  countdown-broadcast: "&ePaintball rozpocznie się za &c%time% sekund&e! Wpisz &a/paintball dolacz&e, aby wybrać drużynę."
+  game-started: "&aMecz Paintball rozpoczęty!"
+  game-stopped: "&cGra została zakończona."
+  player-hit-one-life: "&cZostałeś trafiony! Pozostało Ci &e1 &cżycie."
+  player-eliminated: "&cOdpadłeś z gry!"
+  player-eliminated-broadcast: "&e%player% &codpadł z gry."
+  team-eliminated: "&cDrużyna %team% &czostała wyeliminowana!"
+  winner-title: "&6ZWYCIĘSTWO!"
+  winner-subtitle: "%team% &7wygrała mecz!"
+  draw-title: "&eREMIS"
+  draw-subtitle: "&7Mecz zakończył się remisem."
+  arena-leave-back: "&cNie możesz opuścić areny!"
+  team-wand-given: "&aOtrzymałeś kijek do zaznaczania strefy startowej. Lewy klik = punkt 1, prawy klik = punkt 2."
+  arena-wand-given: "&aOtrzymałeś kijek do zaznaczania areny. Lewy klik = punkt 1, prawy klik = punkt 2."
+  selection-pos1: "&aUstawiono punkt 1: &e%x%, %y%, %z%"
+  selection-pos2: "&aUstawiono punkt 2: &e%x%, %y%, %z%"
+  selection-saved-arena: "&aZapisano obszar areny."
+  selection-saved-team: "&aZapisano strefę startową drużyny %team%&a."
+  spawn-saved: "&aZapisano spawn &e%index%/4 &adla drużyny %team%&a."
+  spawn-full: "&cTa drużyna ma już zapisane 4 spawny. Usuń je w pliku teams.yml albo użyj /paintball wyczyscspawny <drużyna>."
+  spawns-cleared: "&aWyczyszczono spawny drużyny %team%&a."
+  inventory-restored: "&aPrzywrócono Twój ekwipunek zapisany przed grą PaintballPlus."
+  reload: "&aPrzeładowano konfigurację PaintballPlus."
+  gun-empty: "&cBrak amunicji! Kliknij &eLPM&c, aby przeładować."
+  gun-shot-cooldown: "&cPoczekaj &e%cooldown%s &cprzed następnym strzałem."
+  gun-reload-start: "&ePrzeładowywanie..."
+  gun-reload-finish: "&aPrzeładowano! Amunicja: &e%ammo%&a/&e%magazine%"
+  gun-reload-already-full: "&aMagazynek jest już pełny."
+  gun-reload-already: "&cJuż przeładowujesz."
+
+  console-stopped: "&aPaintballPlus: gra zatrzymana."
+  console-reloaded: "&aPaintballPlus: przeładowano."
+  console-no-permission: "&cBrak permisji."
+  console-unknown-command: "&cNieznana komenda."
+  unknown-team: "&cNieznana drużyna."
+  selection-incomplete-team: "&cNajpierw zaznacz 2 punkty kijkiem."
+  selection-incomplete: "&cNajpierw zaznacz 2 punkty."
+  selection-complete: "&aZaznaczono obszar. Zapisz go odpowiednią komendą."
+  arena-select-save-info: "&7Po zaznaczeniu użyj ponownie: &e/paintball wyznaczarene"
+  team-select-save-info: "&7Po zaznaczeniu użyj: &e/paintball wyznaczdruzyne <czerwona|zielona|żółta|niebieska>"
+  usage-team-spawn: "&cUżycie: /paintball wyznaczspawndruzyny <drużyna>"
+  usage-clear-spawns: "&cUżycie: /paintball wyczyscspawny <drużyna>"
+  restore-failed: "&cNie udało się automatycznie przywrócić ekwipunku. Backup nadal jest w inventories.yml — zgłoś to administracji."
+  status-free: "&aWolna"
+  status-full: "&cPełna"
+  status-balance-deny: "&cBrak równowagi"
+  help:
+    - "&8&m-----&r &cPaintballPlus &8&m-----"
+    - "&e/paintball dolacz &7- otwiera GUI wyboru drużyny"
+    - "&e/paintball start &7- startuje odliczanie"
+    - "&e/paintball stop &7- kończy grę"
+    - "&e/paintball wyznaczarene &7- kijek do areny / zapis po zaznaczeniu"
+    - "&e/paintball wyznaczdruzyne [drużyna] &7- kijek/zapis strefy"
+    - "&e/paintball wyznaczspawndruzyny <drużyna> &7- zapisuje spawn"
+
+wands:
+  arena:
+    display-name: "&bKijek Areny PaintballPlus"
+    lore:
+      - "&7Lewy klik: punkt 1"
+      - "&7Prawy klik: punkt 2"
+  team-zone:
+    display-name: "&cKijek Strefy Drużyny PaintballPlus"
+    lore:
+      - "&7Lewy klik: punkt 1"
+      - "&7Prawy klik: punkt 2"
+
+logs:
+  restore-failed: "Nie udało się przywrócić ekwipunku gracza %player%. Backup NIE został usunięty z inventories.yml."
+  end-world-not-found: "Nie znaleziono świata do teleportu po grze: %world%. Używam spawna aktualnego świata gracza."
+  file-create-failed: "Nie można utworzyć %file%"
+  file-save-failed: "Nie można zapisać %file%"
+
+paintball-gun:
+  enabled: true
+  # Strzelanie: prawy przycisk myszy. Przeładowanie: lewy przycisk myszy.
+  shoot-action: RIGHT_CLICK
+  reload-action: LEFT_CLICK
+  magazine-size: 20
+  reload-time-ticks: 40
+  shot-cooldown-ticks: 20
+  projectile: SNOWBALL
+  projectile-speed: 1.8
+  projectile-gravity: true
+  projectile-particle: SNOWFLAKE
+  projectile-particle-count: 8
+  projectile-particle-radius: 0.15
+  projectile-trail-ticks: 80
+  # Jeśli używasz pistoletu z Nexo, ustaw tu dokładnie jego material/custom-model-data.
+  # Plugin rozpozna też broń daną z items.weapon, bo dostaje ona tag PaintballPlus.
+  match:
+    enabled: true
+    material: PAPER
+    custom-model-data: 450000
+    display-name-contains: ""
+  actionbar:
+    enabled: true
+    shot: "&aStrzał! &7Amunicja: &e%ammo%&7/%magazine%"
+    cooldown: "&cPoczekaj &e%cooldown%s &cprzed następnym strzałem."
+    empty: "&cBrak amunicji! &7LPM, aby przeładować."
+    reload-start: "&ePrzeładowywanie..."
+    reload-finish: "&aPrzeładowano! &7Amunicja: &e%ammo%&7/%magazine%"
+  sounds:
+    shoot: ENTITY_SNOWBALL_THROW
+    empty: BLOCK_NOTE_BLOCK_BASS
+    reload-start: ITEM_CROSSBOW_LOADING_START
+    reload-finish: ITEM_CROSSBOW_LOADING_END
+

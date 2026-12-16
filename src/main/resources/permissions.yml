@@ -1,0 +1,13 @@
+permissions:
+  paintball.start:
+    description: Pozwala użyć /paintball start
+    default: op
+  paintball.stop:
+    description: Legacy permission; /paintball stop wymaga paintball.admin
+    default: op
+  paintball.admin:
+    description: Pozwala używać wszystkich funkcji administracyjnych PaintballPlus
+    default: op
+  paintball.dolacz:
+    description: Pozwala użyć /paintball dolacz
+    default: false

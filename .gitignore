@@ -1,0 +1,59 @@
+# Maven / kompilacja
+/target/
+/build/
+/out/
+*.class
+
+# Lokalne ustawienia IDE
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Cache narzedzi
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+
+# Pliki systemowe / tymczasowe
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# Sekrety lokalne — nigdy do publicznego repo
+.env
+.env.*
+!.env.example
+key-secret.txt
+*.pem
+*.key
+
+# Dane serwera i wydania NIE sa zrodlami
+/plugins/
+/packs/
+/contents/
+/copy_contents/
+/importer/
+/importer-reports/
+/backups/
+/logs/
+/world/
+/world_nether/
+/world_the_end/
+/model-data.json
+/block-states.json
+/placed-objects.json
+/decorations.json
+/crate-blocks.yml
+/*.jar
+/*.zip
+
+# Natywne przyklady i zasoby pozostaja wersjonowane:
+# src/main/resources/, src/test/resources/ oraz examples/ nie sa ignorowane.

@@ -1,0 +1,24 @@
+name: PaintballPlus
+version: '${project.version}'
+main: pl.przekonanie.paintballplus.PaintballPlusPlugin
+api-version: '1.21'
+author: przek0nanie_
+description: Profesjonalny Paintball dla Paper/Spigot 1.21.x. Wszelkie prawa zastrzeżone.
+commands:
+  paintball:
+    description: Główna komenda PaintballPlus
+    usage: /paintball <start|stop|dolacz|wyznaczdruzyne|wyznaczspawndruzyny|wyznaczarene>
+    aliases: [pb]
+permissions:
+  paintball.start:
+    description: Pozwala rozpoczynać grę PaintballPlus
+    default: op
+  paintball.stop:
+    description: Legacy permission; /paintball stop używa paintball.admin
+    default: op
+  paintball.admin:
+    description: Pełna administracja PaintballPlus
+    default: op
+  paintball.dolacz:
+    description: Pozwala dołączać do gry PaintballPlus
+    default: false

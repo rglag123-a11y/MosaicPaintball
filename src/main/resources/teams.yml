@@ -1,0 +1,153 @@
+teams:
+  red:
+    zone:
+      world: sv2
+      minY: 161
+      minX: 4533
+      maxZ: 4397
+      maxY: 163
+      maxX: 4536
+      minZ: 4393
+    spawns:
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4535.56392522958
+      y: 162.0
+      z: 4395.45755131073
+      pitch: 26.84971
+      yaw: -110.53592
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4534.300000011921
+      y: 162.0
+      z: 4394.525697737957
+      pitch: 27.149488
+      yaw: -91.786835
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4534.300000011921
+      y: 162.0
+      z: 4395.491053286893
+      pitch: 68.39956
+      yaw: -94.78671
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4534.389579664029
+      y: 162.0
+      z: 4396.560057680677
+      pitch: 68.39956
+      yaw: -94.78671
+  yellow:
+    zone:
+      world: sv2
+      minY: 161
+      minX: 4576
+      maxZ: 4422
+      maxY: 163
+      maxX: 4580
+      minZ: 4419
+    spawns:
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4578.515809608287
+      y: 162.0
+      z: 4421.658106290123
+      pitch: 70.20003
+      yaw: 172.96175
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4577.300000011921
+      y: 162.0
+      z: 4421.684692551028
+      pitch: 72.75005
+      yaw: -178.18846
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4579.669520006227
+      y: 162.0
+      z: 4421.699999988079
+      pitch: 72.75005
+      yaw: -178.18846
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4578.466034219677
+      y: 162.0
+      z: 4420.418092733738
+      pitch: 72.75005
+      yaw: -178.18846
+  green:
+    zone:
+      world: sv2
+      minY: 161
+      minX: 4576
+      maxZ: 4373
+      maxY: 163
+      maxX: 4580
+      minZ: 4370
+    spawns:
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4578.551137007197
+      y: 162.0
+      z: 4371.300000011921
+      pitch: 65.25
+      yaw: 9.760681
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4579.690526614588
+      y: 162.0
+      z: 4371.300000011921
+      pitch: 65.25
+      yaw: 9.760681
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4577.300000011921
+      y: 162.0
+      z: 4371.300000011921
+      pitch: 65.25
+      yaw: 9.760681
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4578.314654945861
+      y: 162.0
+      z: 4372.736015122037
+      pitch: 65.25
+      yaw: 9.760681
+  blue:
+    zone:
+      world: sv2
+      minY: 161
+      minX: 4617
+      maxZ: 4397
+      maxY: 163
+      maxX: 4620
+      minZ: 4393
+    spawns:
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4619.699999988079
+      y: 162.0
+      z: 4395.497420657626
+      pitch: 81.74992
+      yaw: 90.46536
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4619.689891733487
+      y: 162.0
+      z: 4396.699999988079
+      pitch: 81.74992
+      yaw: 90.46536
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4619.699999988079
+      y: 162.0
+      z: 4394.329377675941
+      pitch: 81.74992
+      yaw: 90.46536
+    - ==: org.bukkit.Location
+      world: sv2
+      x: 4618.387866865181
+      y: 162.0
+      z: 4395.406427930853
+      pitch: 81.74992
+      yaw: 90.46536
